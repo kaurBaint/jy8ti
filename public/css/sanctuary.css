@@ -1,0 +1,471 @@
+/* ==========================================================================
+   4 CURATED THEMES WITH THEME-SYNCED TEXT, SURFACE & ACCENT COLORS
+   Palette:
+   - Midnight Teal  : #102F35
+   - Warm Ivory     : #F5F0E6
+   - Champagne Gold : #C6A269
+   - Soft Sage      : #B7C5B8
+   ========================================================================== */
+
+:root {
+  /* Fixed semantic Tailwind RGB channels (alabaster stays Warm Ivory for dark-section text) */
+  --color-alabaster: 245 240 230;       /* #F5F0E6 Warm Ivory */
+  --color-sand: 226 232 224;            /* Light Sage Mist */
+  --color-sand-dark: 183 197 184;       /* #B7C5B8 Soft Sage */
+  --color-forest: 16 47 53;             /* #102F35 Midnight Teal */
+  --color-forest-light: 26 70 78;       /* Elevated Midnight Teal */
+  --color-terracotta: 198 162 105;      /* #C6A269 Champagne Gold */
+  --color-terracotta-dark: 171 135 79;  /* Deep Champagne Gold */
+  --color-gold: 198 162 105;            /* #C6A269 Champagne Gold */
+  --color-charcoal: 12 36 41;           /* Deep Midnight Teal */
+  --color-muted-text: 67 94 98;         /* Mineral Slate */
+}
+
+/* 1. WARM IVORY (#F5F0E6) — Balanced Editorial Sanctuary */
+[data-theme="warm-ivory"] {
+  --page-bg: #F5F0E6;
+  --section-bg: #EAE4D7;
+  --section-border: rgba(16, 47, 53, 0.10);
+  --card-bg: #FCF9F2;
+  --card-border-static: rgba(16, 47, 53, 0.10);
+  --pill-bg: #E3EAE1;
+  --pill-text: #102F35;
+  --text-primary: #102F35;
+  --text-secondary: #435E62;
+  --text-accent: #8E6930;
+  --text-italic: #B48B4B;
+  --btn-primary-bg: #102F35;
+  --btn-primary-text: #F5F0E6;
+  --btn-primary-hover-bg: #C6A269;
+  --btn-primary-hover-text: #102F35;
+  --glass-bg: rgba(245, 240, 230, 0.92);
+  --card-shadow: rgba(16, 47, 53, 0.14);
+  --card-border: rgba(183, 197, 184, 0.85);
+  --scroll-thumb: #B7C5B8;
+  --scroll-hover: #102F35;
+}
+
+/* 2. MIDNIGHT TEAL (#102F35) — Deep Luxury Evening Sanctuary */
+[data-theme="midnight-teal"] {
+  --page-bg: #102F35;
+  --section-bg: #0C252A;
+  --section-border: rgba(183, 197, 184, 0.16);
+  --card-bg: #174048;
+  --card-border-static: rgba(183, 197, 184, 0.20);
+  --pill-bg: #1F515B;
+  --pill-text: #F5F0E6;
+  --text-primary: #F5F0E6;
+  --text-secondary: #B7C5B8;
+  --text-accent: #C6A269;
+  --text-italic: #C6A269;
+  --btn-primary-bg: #C6A269;
+  --btn-primary-text: #102F35;
+  --btn-primary-hover-bg: #B7C5B8;
+  --btn-primary-hover-text: #102F35;
+  --glass-bg: rgba(16, 47, 53, 0.92);
+  --card-shadow: rgba(0, 0, 0, 0.38);
+  --card-border: rgba(198, 162, 105, 0.42);
+  --scroll-thumb: #C6A269;
+  --scroll-hover: #B7C5B8;
+}
+
+/* 3. CHAMPAGNE GOLD (#C6A269) — Sunlit Golden Luxury */
+[data-theme="champagne-gold"] {
+  --page-bg: #F4EBDA;
+  --section-bg: #E7D4B1;
+  --section-border: rgba(198, 162, 105, 0.38);
+  --card-bg: #FBF7EE;
+  --card-border-static: rgba(198, 162, 105, 0.40);
+  --pill-bg: #EAD9B8;
+  --pill-text: #102F35;
+  --text-primary: #102F35;
+  --text-secondary: #4E483B;
+  --text-accent: #876024;
+  --text-italic: #A47934;
+  --btn-primary-bg: #102F35;
+  --btn-primary-text: #F5F0E6;
+  --btn-primary-hover-bg: #C6A269;
+  --btn-primary-hover-text: #102F35;
+  --glass-bg: rgba(244, 235, 218, 0.92);
+  --card-shadow: rgba(168, 131, 74, 0.24);
+  --card-border: rgba(198, 162, 105, 0.70);
+  --scroll-thumb: #C6A269;
+  --scroll-hover: #102F35;
+}
+
+/* 4. SOFT SAGE (#B7C5B8) — Botanical Spa Sanctuary */
+[data-theme="soft-sage"] {
+  --page-bg: #DCE6DC;
+  --section-bg: #B7C5B8;
+  --section-border: rgba(16, 47, 53, 0.14);
+  --card-bg: #F5F0E6;
+  --card-border-static: rgba(16, 47, 53, 0.14);
+  --pill-bg: #CFE0D0;
+  --pill-text: #102F35;
+  --text-primary: #102F35;
+  --text-secondary: #2B494D;
+  --text-accent: #7F5C26;
+  --text-italic: #966F33;
+  --btn-primary-bg: #102F35;
+  --btn-primary-text: #F5F0E6;
+  --btn-primary-hover-bg: #C6A269;
+  --btn-primary-hover-text: #102F35;
+  --glass-bg: rgba(220, 230, 220, 0.92);
+  --card-shadow: rgba(16, 47, 53, 0.18);
+  --card-border: rgba(16, 47, 53, 0.28);
+  --scroll-thumb: #102F35;
+  --scroll-hover: #C6A269;
+}
+
+/* ==========================================================================
+   BASE BODY & HEADER
+   ========================================================================== */
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.glass-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: var(--section-border);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* ==========================================================================
+   SECTION & CARD SURFACE MAPPING
+   ========================================================================== */
+
+.hero-section-bg {
+  background: linear-gradient(to bottom, var(--page-bg) 0%, var(--page-bg) 65%, var(--section-bg) 100%) !important;
+}
+
+main > section.bg-sand\/70,
+main > section.bg-sand\/75,
+#video-library .bg-sand {
+  background-color: var(--section-bg) !important;
+  border-color: var(--section-border) !important;
+}
+
+main .bg-white,
+header .bg-white,
+#cart-drawer .bg-white,
+#theme-menu {
+  background-color: var(--card-bg) !important;
+  border-color: var(--card-border-static) !important;
+}
+
+/* ==========================================================================
+   THEME-SYNCED TEXT COLORS
+   ========================================================================== */
+
+/* Headings & primary text on page canvas, alt sections, cards, header, modals */
+header .text-forest,
+header .text-charcoal\/85,
+main > section:not(#dosha-hub) .text-forest,
+main > section:not(#dosha-hub) .text-charcoal,
+#cart-drawer .text-forest,
+#universal-modal .text-forest,
+#universal-modal .text-charcoal\/85 {
+  color: var(--text-primary);
+}
+
+/* Secondary & muted copy */
+header .text-mutedText,
+main > section:not(#dosha-hub) .text-mutedText,
+#cart-drawer .text-mutedText,
+#universal-modal .text-mutedText {
+  color: var(--text-secondary) !important;
+}
+
+/* Press marquee publications */
+main > section:nth-child(2) .text-forest\/85 {
+  color: var(--text-primary) !important;
+  opacity: 0.88;
+}
+
+/* Eyebrows, categories & italic hero accent */
+main > section:not(#dosha-hub) .text-terracotta,
+#cart-drawer .text-terracotta,
+#universal-modal .text-terracotta {
+  color: var(--text-accent) !important;
+}
+
+h1 span.text-terracotta {
+  color: var(--text-italic) !important;
+}
+
+/* Header nav hover */
+header nav a:hover,
+#mobile-menu a:hover {
+  color: var(--text-accent) !important;
+}
+
+/* ==========================================================================
+   DARK SANCTUARY BLOCKS (ALWAYS MIDNIGHT TEAL BG + WARM IVORY / GOLD TEXT)
+   ========================================================================== */
+
+#dosha-hub,
+#memberships .bg-gradient-to-br,
+main > section:last-of-type .bg-gradient-to-br {
+  background: linear-gradient(135deg, #102F35 0%, #153D45 55%, #0C2429 100%) !important;
+  color: #F5F0E6 !important;
+}
+
+#dosha-hub h2,
+#dosha-hub h3,
+#dosha-hub .text-white,
+#memberships .bg-gradient-to-br h3,
+#memberships .bg-gradient-to-br .text-white,
+main > section:last-of-type .bg-gradient-to-br h2 {
+  color: #FFFFFF !important;
+}
+
+#dosha-hub .text-alabaster,
+#dosha-hub .text-alabaster\/90,
+#dosha-hub .text-alabaster\/80,
+#dosha-hub .text-alabaster\/70,
+#memberships .bg-gradient-to-br .text-alabaster\/95,
+#memberships .bg-gradient-to-br .text-alabaster\/85,
+#memberships .bg-gradient-to-br .text-alabaster\/75,
+main > section:last-of-type .bg-gradient-to-br .text-alabaster\/80 {
+  color: rgba(245, 240, 230, 0.88) !important;
+}
+
+#dosha-hub .text-gold,
+#memberships .bg-gradient-to-br .text-gold,
+main > section:last-of-type .bg-gradient-to-br .text-gold {
+  color: #C6A269 !important;
+}
+
+/* Keep the white button inside Dosha Hub crisp in all themes */
+#dosha-hub button.bg-white {
+  background-color: #F5F0E6 !important;
+  color: #102F35 !important;
+}
+#dosha-hub button.bg-white:hover {
+  background-color: #C6A269 !important;
+  color: #102F35 !important;
+}
+
+/* Dark Hero Highlight Quote Card */
+.hero-section-bg .bg-gradient-to-br.from-forest {
+  background: linear-gradient(135deg, #102F35 0%, #194750 100%) !important;
+  color: #F5F0E6 !important;
+}
+.hero-section-bg .bg-gradient-to-br.from-forest .text-white,
+.hero-section-bg .bg-gradient-to-br.from-forest .text-alabaster\/75 {
+  color: #F5F0E6 !important;
+}
+.hero-section-bg .bg-gradient-to-br.from-forest .text-gold {
+  color: #C6A269 !important;
+}
+
+/* Hero Slider gradient & crisp white/ivory overlay text */
+#hero-slider .bg-gradient-to-t {
+  background-image: linear-gradient(to top, rgba(16, 47, 53, 0.92), rgba(16, 47, 53, 0.35), rgba(16, 47, 53, 0.15)) !important;
+}
+#hero-slider h2 {
+  color: #FFFFFF !important;
+}
+#hero-slider p {
+  color: rgba(245, 240, 230, 0.92) !important;
+}
+
+/* Gift Card preview preserves its selected card ink */
+#gift-card-preview.text-alabaster {
+  color: #F5F0E6 !important;
+}
+#gift-card-preview.text-forest {
+  color: #102F35 !important;
+}
+
+/* Footer always Midnight Teal Dark + Warm Ivory / Gold / Soft Sage */
+footer.bg-charcoal {
+  background-color: #0C252A !important;
+  color: rgba(245, 240, 230, 0.85) !important;
+}
+footer .text-white {
+  color: #FFFFFF !important;
+}
+footer .text-alabaster\/80,
+footer .text-alabaster\/75,
+footer .text-alabaster\/70 {
+  color: rgba(245, 240, 230, 0.78) !important;
+}
+footer .text-gold,
+footer .text-terracotta {
+  color: #C6A269 !important;
+}
+
+/* ==========================================================================
+   BUTTONS, PILLS, BADGES, DRAWERS & MODALS
+   ========================================================================== */
+
+/* Primary Forest buttons adapt cleanly per theme */
+button.bg-forest,
+a.bg-forest {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+button.bg-forest:hover,
+a.bg-forest:hover {
+  background-color: var(--btn-primary-hover-bg) !important;
+  color: var(--btn-primary-hover-text) !important;
+}
+
+/* Champagne Gold accent buttons & badges always have crisp Midnight Teal ink */
+.bg-terracotta,
+.bg-gold {
+  background-color: #C6A269 !important;
+  color: #102F35 !important;
+}
+.bg-terracotta:hover,
+.hover\:bg-terracotta:hover {
+  color: #102F35 !important;
+}
+
+/* Secondary Sand pills & icon buttons */
+header .bg-sand,
+main > section:not(#dosha-hub) .bg-sand:not(.rounded-\[2rem\]),
+#cart-drawer .bg-sand,
+#universal-modal .bg-sand {
+  background-color: var(--pill-bg) !important;
+  color: var(--pill-text) !important;
+}
+
+/* Active Sand/Alabaster pill badges on image cards keep crisp contrast */
+.bg-alabaster\/95.text-forest,
+.bg-alabaster.text-forest {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--card-border-static) !important;
+}
+
+/* Outline buttons in Memberships, Video Library, Concierge */
+main button.border-forest,
+main button.border-forest\/25,
+#universal-modal a.border-forest\/20 {
+  border-color: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Mobile menu, Cart Drawer, Universal Modal backgrounds & inputs */
+#mobile-menu,
+#cart-drawer,
+#universal-modal > div {
+  background-color: var(--page-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--section-border) !important;
+}
+
+#mobile-menu input,
+#cart-drawer input,
+#universal-modal input,
+#universal-modal textarea,
+#gift-cards input,
+header select {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--card-border-static) !important;
+}
+
+#mobile-menu input::placeholder,
+#cart-drawer input::placeholder,
+#universal-modal input::placeholder,
+#universal-modal textarea::placeholder,
+#gift-cards input::placeholder {
+  color: var(--text-secondary) !important;
+  opacity: 0.78;
+}
+
+/* Midnight Teal theme specific polish */
+[data-theme="midnight-teal"] .bg-white\/95 {
+  background-color: rgba(23, 64, 72, 0.95) !important;
+}
+[data-theme="midnight-teal"] .border-forest\/10,
+[data-theme="midnight-teal"] .border-forest\/15,
+[data-theme="midnight-teal"] .border-forest\/20 {
+  border-color: rgba(183, 197, 184, 0.22) !important;
+}
+[data-theme="midnight-teal"] header .w-10.h-10.bg-forest {
+  background-color: #C6A269 !important;
+  color: #102F35 !important;
+}
+[data-theme="midnight-teal"] #breath-core {
+  background-color: #C6A269 !important;
+  color: #102F35 !important;
+}
+[data-theme="midnight-teal"] #video-library .bg-forest\/90.text-alabaster {
+  background-color: rgba(16, 47, 53, 0.92) !important;
+  color: #F5F0E6 !important;
+}
+[data-theme="midnight-teal"] #video-library .bg-alabaster\/95.text-forest {
+  background-color: #C6A269 !important;
+  color: #102F35 !important;
+}
+
+/* ==========================================================================
+   ANIMATIONS & SCROLLBAR
+   ========================================================================== */
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.breath-orb {
+  transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 4s ease;
+}
+
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-mandala {
+  animation: slowRotate 60s linear infinite;
+}
+
+.luxury-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.luxury-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -14px var(--card-shadow);
+  border-color: var(--card-border) !important;
+}
+
+.hero-slide {
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-hover);
+}

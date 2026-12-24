@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prana & Presence — Holistic Yoga, Ayurveda & Mindful Movement</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF7F2',
+            sand: '#F2ECE1',
+            sandDark: '#E6DEC8',
+            forest: '#1E332D',
+            forestLight: '#2C4941',
+            terracotta: '#C87D55',
+            terracottaDark: '#B06741',
+            gold: '#C9A24D',
+            charcoal: '#1C2220',
+            mutedText: '#5C6662'
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1C2220;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Glassmorphism Header */
+    .glass-header {
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Smooth Infinite Press Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Sacred Breath Orb Animation */
+    .breath-orb {
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 4s ease;
+    }
+
+    /* Subtle Ambient Mandala Rotation */
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-mandala {
+      animation: slowRotate 60s linear infinite;
+    }
+
+    /* Elevated Card Hover */
+    .luxury-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px -14px rgba(30, 51, 45, 0.14);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7BFA9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1E332D;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-alabaster">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-24 right-4 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Top Announcement Banner -->
+  <div class="bg-forest text-alabaster text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide relative z-50">
+    <span>✨ Sanctuary Welcome: Enjoy a <strong>7-Day Free Trial</strong> on Online Studio Memberships &amp; 10% off courses with code <strong class="text-gold">PRANA10</strong></span>
+    <a href="#memberships" class="underline decoration-gold underline-offset-4 ml-2 font-semibold text-gold hover:text-white transition">Start Free →</a>
+  </div>
+
+  <!-- Sticky Glassmorphism Navigation Header -->
+  <header class="sticky top-0 z-40 glass-header border-b border-forest/10">
+    <div id="scroll-progress" class="h-[2.5px] bg-gradient-to-r from-forest via-terracotta to-gold w-0 transition-all duration-150"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-forest text-alabaster flex items-center justify-center font-editorial text-xl font-bold shadow-sm group-hover:bg-terracotta transition">
+            P
+          </div>
+          <div>
+            <span class="font-editorial text-2xl font-bold tracking-tight text-forest block leading-none">Prana &amp; Presence</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-mutedText font-semibold block mt-1">Yoga &amp; Holistic Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal/85">
+          <a href="#offerings" class="hover:text-terracotta transition">Offerings</a>
+          <a href="#schedule" class="hover:text-terracotta transition">Class Schedule</a>
+          <a href="#dosha-hub" class="hover:text-terracotta transition">Ayurveda Quiz</a>
+          <a href="#store" class="hover:text-terracotta transition">Courses &amp; Books</a>
+          <a href="#memberships" class="hover:text-terracotta transition">Studio Membership</a>
+          <a href="#journal" class="hover:text-terracotta transition">Journal</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-3">
+          <!-- Cart Drawer Trigger -->
+          <button onclick="toggleCartDrawer(true)" aria-label="Open Shopping Bag" class="relative p-2.5 rounded-full bg-sand hover:bg-sandDark text-forest transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-terracotta text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Primary CTA -->
+          <button onclick="openBookingModal('Studio & Live Class Pass', 'Flexible Morning or Evening Session')" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-forest hover:bg-terracotta text-alabaster text-sm font-semibold transition shadow-sm">
+            Book a Class
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-full bg-sand text-forest">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-alabaster border-t border-forest/10 px-6 py-6 space-y-4 shadow-xl">
+      <div class="flex flex-col space-y-3 text-base font-medium text-forest">
+        <a href="#offerings" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Offerings &amp; 1:1 Coaching</a>
+        <a href="#schedule" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Weekly Class Schedule</a>
+        <a href="#dosha-hub" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Ayurveda Dosha Quiz</a>
+        <a href="#store" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Online Courses &amp; E-Books</a>
+        <a href="#memberships" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Studio Memberships</a>
+        <a href="#gift-cards" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Gift Cards &amp; Room Rental</a>
+        <a href="#journal" onclick="toggleMobileMenu()" class="py-1.5 hover:text-terracotta">Recipes, Reflections &amp; Tips</a>
+      </div>
+      <div class="pt-3 border-t border-forest/10">
+        <button onclick="toggleMobileMenu(); openBookingModal('Studio & Live Class Pass', 'Flexible Morning or Evening Session')" class="w-full py-3.5 rounded-full bg-forest text-alabaster font-semibold text-sm">
+          Book a Class Now
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. EDITORIAL SPLIT HERO SECTION -->
+  <section class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <!-- Subtle Sacred Mandala Watermark -->
+    <svg class="animate-mandala pointer-events-none absolute -top-28 -right-28 w-[540px] h-[540px] text-forest/[0.04]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
+      <circle cx="100" cy="100" r="92" />
+      <circle cx="100" cy="100" r="72" stroke-dasharray="4 4" />
+      <circle cx="100" cy="100" r="52" />
+      <polygon points="100,12 176,144 24,144" />
+      <polygon points="100,188 176,56 24,56" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <!-- Left Column: Editorial Headline, CTAs, Sacred Breath Pacer, Trust Metrics -->
+        <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sand border border-forest/10 text-forest text-xs font-semibold uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            Sanctuary Studio &bull; Online Academy &bull; Ayurveda
+          </div>
+
+          <h1 class="font-editorial font-semibold text-forest leading-[1.06] tracking-tight" style="font-size: clamp(2.65rem, 4.8vw, 4.35rem);">
+            In this breath, in this moment — <span class="italic font-normal text-terracotta">move better,</span> live with presence.
+          </h1>
+
+          <p class="text-base sm:text-lg text-mutedText max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Different paths, one intention. Step into our sunlit studio sanctuary for daily Hatha, Yin &amp; Sound Healing, or cultivate lasting strength and pain-free mobility from anywhere in the world.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#schedule" class="w-full sm:w-auto px-8 py-4 rounded-full bg-forest hover:bg-forestLight text-alabaster font-semibold text-sm tracking-wide transition shadow-lg shadow-forest/15 text-center">
+              Explore Weekly Schedule
+            </a>
+            <button onclick="openAuthModal('trial')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm tracking-wide transition shadow-lg shadow-terracotta/15">
+              Start 7-Day Free Trial
+            </button>
+          </div>
+
+          <!-- Interactive Sacred Breath Pacer Widget -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-white border border-forest/10 shadow-sm max-w-xl mx-auto lg:mx-0 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+                <div id="breath-ring" class="absolute inset-0 rounded-full bg-terracotta/20 scale-75 breath-orb"></div>
+                <div id="breath-core" class="w-9 h-9 rounded-full bg-forest text-alabaster flex items-center justify-center text-sm shadow breath-orb">
+                  🪷
+                </div>
+              </div>
+              <div class="text-left">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Sacred Breath Pacer</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sand text-forest">4-4-6 Reset</span>
+                </div>
+                <p id="breath-instruction" class="text-sm font-semibold text-forest mt-0.5">Tap start for a calm nervous system reset</p>
+              </div>
+            </div>
+            <button id="breath-toggle-btn" onclick="toggleBreathPacer()" class="px-4 py-2.5 rounded-full bg-sand hover:bg-forest hover:text-alabaster text-forest text-xs font-bold transition shrink-0">
+              Start Breath
+            </button>
+          </div>
+
+          <!-- Trust Metrics Bar -->
+          <div class="pt-2 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-forest/10">
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-forest">12+ Yrs</p>
+              <p class="text-xs text-mutedText mt-0.5">Holistic Guidance</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-forest">4,500+</p>
+              <p class="text-xs text-mutedText mt-0.5">Global Students</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-forest">4.9 ★</p>
+              <p class="text-xs text-mutedText mt-0.5">Studio &amp; Online Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Asymmetrical Framed Sanctuary Portrait + Floating Glass Badge -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative max-w-lg mx-auto">
+            <!-- Decorative Offset Frame -->
+            <div class="hidden sm:block absolute -inset-3 rounded-[2.25rem] bg-sandDark/60 -rotate-2"></div>
+
+            <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-gradient-to-br from-forest to-forestLight">
+              <img
+                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85"
+                onerror="this.style.display='none'"
+                alt="Mindful Yoga Practice in Natural Light"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest/75 via-forest/10 to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 text-alabaster">
+                <p class="font-editorial italic text-2xl sm:text-3xl leading-snug">
+                  “Awaken your body’s natural intelligence without force, pain, or hurry.”
+                </p>
+                <p class="text-xs uppercase tracking-widest text-alabaster/85 mt-2">— Johanna &amp; Ania, Lead Teachers</p>
+              </div>
+            </div>
+
+            <!-- Floating Glass Testimonial Card -->
+            <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-forest/10 absolute -bottom-6 -left-6 max-w-xs">
+              <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-lg shrink-0">🌿</div>
+              <div>
+                <div class="flex items-center gap-1 text-gold text-xs">★★★★★</div>
+                <p class="text-xs font-semibold text-forest mt-0.5">“My lower back pain vanished in 3 weeks.”</p>
+                <p class="text-[11px] text-mutedText">Elena M. — Inner Circle Member</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INFINITE PRESS & MEDIA MARQUEE -->
+  <section class="border-y border-forest/10 bg-sand/75 py-8 overflow-hidden">
+    <p class="text-center text-[11px] uppercase tracking-[0.26em] text-mutedText font-bold mb-5">As Featured In Leading Wellness Publications</p>
+    <div class="relative w-full overflow-hidden">
+      <div class="marquee-track items-center gap-14 px-8">
+        <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-forest/85">YOGA JOURNAL</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-editorial italic text-2xl sm:text-3xl font-semibold text-forest/85">Vogue Wellness</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-sans text-lg sm:text-xl font-extrabold tracking-[0.18em] text-forest/85">MINDBODYGREEN</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-wider text-forest/85">goop</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-sans text-lg sm:text-xl font-bold tracking-widest text-forest/85">WELL+GOOD</span>
+        <span class="text-gold text-sm">✦</span>
+        <!-- Seamless Duplicate -->
+        <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-forest/85">YOGA JOURNAL</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-editorial italic text-2xl sm:text-3xl font-semibold text-forest/85">Vogue Wellness</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-sans text-lg sm:text-xl font-extrabold tracking-[0.18em] text-forest/85">MINDBODYGREEN</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-wider text-forest/85">goop</span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="font-sans text-lg sm:text-xl font-bold tracking-widest text-forest/85">WELL+GOOD</span>
+        <span class="text-gold text-sm">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FOUR CORE OFFERINGS GRID -->
+  <section id="offerings" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Holistic Pathways</span>
+        <h2 class="text-3xl sm:text-5xl font-semibold text-forest mt-3">Different Paths, One Intention</h2>
+        <p class="text-mutedText mt-4 text-base sm:text-lg leading-relaxed">
+          Whether you are stepping onto a mat for the first time, seeking personalized 1-on-1 therapeutic recovery, or bringing mindfulness to your workplace or teen—we meet you right where you are.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <!-- Offering 1 -->
+        <div class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 flex flex-col">
+          <div class="aspect-[16/11] overflow-hidden bg-sand relative">
+            <img
+              src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=700&q=80"
+              onerror="this.style.display='none'"
+              alt="Public Studio & Live Classes"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-alabaster/95 text-forest text-xs font-semibold shadow-xs">Studio &amp; Live</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-semibold text-forest">Public Studio &amp; Live</h3>
+              <p class="text-sm text-mutedText mt-2 leading-relaxed">
+                Daily Vinyasa, Hatha, Yin &amp; Sound Baths in our sunlit sanctuary or streamed live with real-time alignment cues.
+              </p>
+            </div>
+            <a href="#schedule" class="mt-6 w-full py-3 rounded-full bg-sand hover:bg-forest text-forest hover:text-alabaster font-semibold text-sm text-center transition">
+              View Class Schedule →
+            </a>
+          </div>
+        </div>
+
+        <!-- Offering 2 -->
+        <div class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 flex flex-col">
+          <div class="aspect-[16/11] overflow-hidden bg-sand relative">
+            <img
+              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80"
+              onerror="this.style.display='none'"
+              alt="Private 1-on-1 Coaching"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold shadow-xs">Bespoke 1:1</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-semibold text-forest">Private 1-on-1 Coaching</h3>
+              <p class="text-sm text-mutedText mt-2 leading-relaxed">
+                Tailored therapeutic yoga, injury rehabilitation, Reiki energy balancing, and a custom 10-minute home blueprint.
+              </p>
+            </div>
+            <button onclick="openBookingModal('Private 1-on-1 Holistic Coaching', '60 Mins • In-Studio or Zoom')" class="mt-6 w-full py-3 rounded-full bg-sand hover:bg-forest text-forest hover:text-alabaster font-semibold text-sm transition">
+              Book Private Session →
+            </button>
+          </div>
+        </div>
+
+        <!-- Offering 3 -->
+        <div class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 flex flex-col">
+          <div class="aspect-[16/11] overflow-hidden bg-sand relative">
+            <img
+              src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=80"
+              onerror="this.style.display='none'"
+              alt="Corporate Wellness"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-alabaster/95 text-forest text-xs font-semibold shadow-xs">Teams &amp; Retreats</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-semibold text-forest">Corporate Wellness</h3>
+              <p class="text-sm text-mutedText mt-2 leading-relaxed">
+                Desk-decompression movement, breathwork for nervous system resilience, and executive mindfulness workshops.
+              </p>
+            </div>
+            <button onclick="openBookingModal('Corporate Wellness Program', 'On-Site or Virtual Team Workshop')" class="mt-6 w-full py-3 rounded-full bg-sand hover:bg-forest text-forest hover:text-alabaster font-semibold text-sm transition">
+              Request Team Proposal →
+            </button>
+          </div>
+        </div>
+
+        <!-- Offering 4 -->
+        <div class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 flex flex-col">
+          <div class="aspect-[16/11] overflow-hidden bg-sand relative">
+            <img
+              src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=700&q=80"
+              onerror="this.style.display='none'"
+              alt="Teen & Youth Mindfulness"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-alabaster/95 text-forest text-xs font-semibold shadow-xs">Ages 12–19</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-semibold text-forest">Teen &amp; Youth Yoga</h3>
+              <p class="text-sm text-mutedText mt-2 leading-relaxed">
+                Empowering young minds with joyful movement, exam-stress breath tools, posture confidence, and inner calm.
+              </p>
+            </div>
+            <button onclick="openBookingModal('Teen & Youth Mindfulness Series', 'Weekly Small-Group Sessions')" class="mt-6 w-full py-3 rounded-full bg-sand hover:bg-forest text-forest hover:text-alabaster font-semibold text-sm transition">
+              Enroll Youth Series →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE WEEKLY CLASS SCHEDULE -->
+  <section id="schedule" class="py-20 lg:py-28 bg-sand/70 border-y border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">In-Studio &amp; Livestream Timetable</span>
+          <h2 class="text-3xl sm:text-5xl font-semibold text-forest mt-2">Weekly Sanctuary Schedule</h2>
+        </div>
+        <p class="text-sm text-mutedText max-w-md">
+          Filter by day or practice style and reserve your mat in one click. Mats, organic bolsters, and herbal tea are always complimentary.
+        </p>
+      </div>
+
+      <!-- Day & Style Pill Filters -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-forest/10 shadow-xs mb-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-2" id="day-filters">
+          <span class="text-xs font-bold uppercase tracking-wider text-mutedText mr-2">Day:</span>
+          <button onclick="filterScheduleDay('All')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-forest text-alabaster transition">All Days</button>
+          <button onclick="filterScheduleDay('Mon')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Mon</button>
+          <button onclick="filterScheduleDay('Tue')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Tue</button>
+          <button onclick="filterScheduleDay('Wed')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Wed</button>
+          <button onclick="filterScheduleDay('Thu')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Thu</button>
+          <button onclick="filterScheduleDay('Fri')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Fri</button>
+          <button onclick="filterScheduleDay('Sat')" class="day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Sat</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-forest/10" id="style-filters">
+          <span class="text-xs font-bold uppercase tracking-wider text-mutedText mr-2">Style:</span>
+          <button onclick="filterScheduleStyle('All')" class="style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-white transition">All Styles</button>
+          <button onclick="filterScheduleStyle('Vinyasa')" class="style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-forest/15 text-forest hover:border-forest transition">Vinyasa</button>
+          <button onclick="filterScheduleStyle('Yin & Sound')" class="style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-forest/15 text-forest hover:border-forest transition">Yin &amp; Sound</button>
+          <button onclick="filterScheduleStyle('Kundalini')" class="style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-forest/15 text-forest hover:border-forest transition">Kundalini</button>
+          <button onclick="filterScheduleStyle('Breathwork')" class="style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-forest/15 text-forest hover:border-forest transition">Breathwork</button>
+        </div>
+      </div>
+
+      <!-- Schedule Cards Grid -->
+      <div id="schedule-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE AYURVEDA DOSHA QUIZ & FREEBIES HUB -->
+  <section id="dosha-hub" class="py-20 lg:py-28 bg-forest text-alabaster relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Personalize Your Practice</span>
+        <h2 class="text-3xl sm:text-5xl font-semibold mt-3">Discover Your Ayurveda Dosha &amp; Daily Rituals</h2>
+        <p class="text-alabaster/80 mt-4 text-base sm:text-lg leading-relaxed">
+          Not sure where to begin? Take our 3-question Ayurveda Dosha assessment to receive your custom movement blueprint, or download our complimentary wellness guides.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left: Embedded Interactive 3-Question Dosha Quiz -->
+        <div class="lg:col-span-7 bg-forestLight/80 border border-gold/30 rounded-3xl p-7 sm:p-10 shadow-2xl flex flex-col justify-between">
+          <div id="dosha-quiz-container"></div>
+        </div>
+
+        <!-- Right: Downloadable Freebies Stack -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-forestLight/60 border border-white/15 rounded-3xl p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold uppercase tracking-wider">Free Morning Video + PDF</span>
+              <h3 class="text-2xl sm:text-3xl font-semibold text-white mt-3">10-Minute Morning Ritual &amp; Herbal Guide</h3>
+              <p class="text-sm text-alabaster/80 mt-2.5 leading-relaxed">
+                Awaken stiff joints, stimulate lymphatic flow, and brew warming Ayurvedic infusions before touching your phone.
+              </p>
+            </div>
+            <button onclick="openFreebieModal('10-Minute Morning Ritual & Herbal Guide')" class="mt-6 w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition">
+              Download Free Ritual &amp; Guide →
+            </button>
+          </div>
+
+          <div class="bg-forestLight/60 border border-white/15 rounded-3xl p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold uppercase tracking-wider">Complimentary Audio</span>
+              <h3 class="text-2xl sm:text-3xl font-semibold text-white mt-3">Evening Yoga Nidra Deep Sleep Track</h3>
+              <p class="text-sm text-alabaster/80 mt-2.5 leading-relaxed">
+                A 20-minute guided non-sleep deep rest audio journey to quiet racing thoughts and restore adrenal energy.
+              </p>
+            </div>
+            <button onclick="openFreebieModal('Evening Yoga Nidra Deep Sleep Audio')" class="mt-6 w-full py-3.5 rounded-full bg-white text-forest hover:bg-gold font-semibold text-sm transition">
+              Get Free Audio Track →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SIGNATURE 10-MINUTE ROUTINE & VIDEO LIBRARY PREVIEW -->
+  <section id="video-library" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Featured Signature Routine Banner -->
+      <div class="rounded-[2rem] bg-sand border border-forest/10 p-7 sm:p-12 grid lg:grid-cols-12 gap-10 items-center mb-20">
+        <div class="lg:col-span-6 relative">
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden shadow-lg bg-forest relative group cursor-pointer" onclick="openVideoModal('Signature 10-Minute Daily Spine & Hip Awakening', '10:24 • All Levels • No Equipment')">
+            <img
+              src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80"
+              onerror="this.style.display='none'"
+              alt="Signature 10-Minute Daily Routine"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-forest/35 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-alabaster text-forest flex items-center justify-center shadow-xl group-hover:scale-110 transition">
+                <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-forest/90 text-alabaster text-xs font-semibold">Free Preview &bull; 10:24</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Signature Method</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+            The 10-Minute Daily Routine That Changes Everything
+          </h2>
+          <p class="text-mutedText text-base leading-relaxed">
+            Consistency beats intensity. Designed specifically for busy schedules and bodies over 35+, this intelligent 10-minute sequence lubricates every major joint, decompresses the spine, and builds deep core stability without exhaustion.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button onclick="openVideoModal('Signature 10-Minute Daily Spine & Hip Awakening', '10:24 • All Levels • No Equipment')" class="px-6 py-3.5 rounded-full bg-forest hover:bg-terracotta text-alabaster text-sm font-semibold transition">
+              ▶ Watch Free Sample Class
+            </button>
+            <button onclick="addToCart('course-10min', 'The 10-Minute Daily Reset (28-Day Program)', 59, 'Signature Course')" class="px-6 py-3.5 rounded-full border border-forest/25 hover:border-forest text-forest text-sm font-semibold transition">
+              Enroll Full Program — $59
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorized Video Library Preview -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">On-Demand Sanctuary</span>
+          <h3 class="text-3xl sm:text-4xl font-semibold text-forest mt-2">Explore the Video Library</h3>
+        </div>
+        <div class="flex flex-wrap gap-2" id="library-tabs">
+          <button onclick="renderVideoLibrary('Morning Mobility')" class="lib-tab px-4 py-2 rounded-full text-xs font-bold bg-forest text-alabaster transition">Morning Mobility</button>
+          <button onclick="renderVideoLibrary('Pain-Free Spine')" class="lib-tab px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Pain-Free Spine</button>
+          <button onclick="renderVideoLibrary('Evening Yin')" class="lib-tab px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Evening Yin</button>
+        </div>
+      </div>
+
+      <div id="video-library-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- 7. ONLINE COURSES & E-BOOKS STOREFRONT -->
+  <section id="store" class="py-20 lg:py-28 bg-sand/70 border-y border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Self-Paced Academy &amp; Guides</span>
+          <h2 class="text-3xl sm:text-5xl font-semibold text-forest mt-2">Online Courses &amp; E-Books</h2>
+        </div>
+
+        <!-- Store Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="store-tabs">
+          <button onclick="renderStore('All')" class="store-tab px-5 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition">All (6)</button>
+          <button onclick="renderStore('Courses')" class="store-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-forest border border-forest/15 hover:border-forest transition">Courses</button>
+          <button onclick="renderStore('E-Books')" class="store-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-forest border border-forest/15 hover:border-forest transition">E-Books</button>
+          <button onclick="renderStore('Bundles')" class="store-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-forest border border-forest/15 hover:border-forest transition">Bundles</button>
+        </div>
+      </div>
+
+      <div id="store-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- 8. STUDIO MEMBERSHIPS (MONTHLY / ANNUAL TOGGLE) -->
+  <section id="memberships" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Unlimited Online Sanctuary</span>
+        <h2 class="text-3xl sm:text-5xl font-semibold text-forest mt-3">A Space for Clarity &amp; Consistency</h2>
+        <p class="text-mutedText mt-4 text-base sm:text-lg">
+          Practice with structure, live monthly coaching, and an uplifting global community—without overwhelm.
+        </p>
+
+        <!-- Billing Cycle Toggle -->
+        <div class="inline-flex items-center p-1.5 rounded-full bg-sand border border-forest/10 mt-8">
+          <button id="bill-annual" onclick="setBillingCycle('annual')" class="px-6 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition">
+            Annual (Save 30%)
+          </button>
+          <button id="bill-monthly" onclick="setBillingCycle('monthly')" class="px-6 py-2.5 rounded-full text-xs font-bold text-forest hover:text-terracotta transition">
+            Monthly Flexible
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Tier 1: Basic Sanctuary -->
+        <div class="luxury-card bg-white rounded-3xl p-8 sm:p-10 border border-forest/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1 rounded-full bg-sand text-forest text-xs font-bold uppercase tracking-wider">7-Day Free Trial</span>
+              <span class="text-xs text-mutedText">Cancel anytime</span>
+            </div>
+            <h3 class="text-3xl font-semibold text-forest">Basic Sanctuary</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span id="basic-price" class="text-4xl sm:text-5xl font-bold text-forest">$14</span>
+              <span id="basic-period" class="text-sm text-mutedText">/ month (billed $168/yr)</span>
+            </div>
+            <p class="text-sm text-mutedText mt-4 leading-relaxed">
+              Ideal if you want fresh weekly classes, community accountability, and gentle mobility routines that fit into a busy week.
+            </p>
+            <ul class="mt-7 space-y-3.5 text-sm text-charcoal">
+              <li class="flex items-center gap-3"><span class="text-terracotta font-bold">✓</span> 60+ Curated Beginner &amp; Mobility Classes</li>
+              <li class="flex items-center gap-3"><span class="text-terracotta font-bold">✓</span> Weekly Guided Breathwork &amp; Meditation Audios</li>
+              <li class="flex items-center gap-3"><span class="text-terracotta font-bold">✓</span> Private Student Community &amp; Monthly Challenges</li>
+              <li class="flex items-center gap-3"><span class="text-terracotta font-bold">✓</span> 10% Off In-Studio Workshops &amp; Retreats</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('trial')" class="mt-9 w-full py-4 rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-alabaster font-semibold text-sm transition">
+            Start 7-Day Free Trial
+          </button>
+        </div>
+
+        <!-- Tier 2: Inner Circle All-Access -->
+        <div class="luxury-card bg-forest text-alabaster rounded-3xl p-8 sm:p-10 border-2 border-gold/60 shadow-2xl relative flex flex-col justify-between">
+          <span class="absolute top-6 right-6 px-3.5 py-1 rounded-full bg-gold text-forest text-xs font-extrabold uppercase tracking-wider">Most Popular</span>
+          <div>
+            <span class="px-3.5 py-1 rounded-full bg-white/15 text-gold text-xs font-bold uppercase tracking-wider">All-Access Pass</span>
+            <h3 class="text-3xl font-semibold text-white mt-4">Inner Circle All-Access</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span id="inner-price" class="text-4xl sm:text-5xl font-bold text-gold">$19</span>
+              <span id="inner-period" class="text-sm text-alabaster/75">/ month (billed $228/yr)</span>
+            </div>
+            <p class="text-sm text-alabaster/85 mt-4 leading-relaxed">
+              Complete access to every course, e-book, live monthly Q&amp;A practice, and our entire 250+ class library.
+            </p>
+            <ul class="mt-7 space-y-3.5 text-sm text-alabaster/95">
+              <li class="flex items-center gap-3"><span class="text-gold font-bold">✓</span> <strong>Unlimited Access</strong> to 250+ On-Demand Classes</li>
+              <li class="flex items-center gap-3"><span class="text-gold font-bold">✓</span> <strong>All 6 Signature Courses &amp; E-Books Included</strong> ($240+ Value)</li>
+              <li class="flex items-center gap-3"><span class="text-gold font-bold">✓</span> <strong>Monthly Live Practice &amp; Q&amp;A</strong> with Johanna &amp; Ania</li>
+              <li class="flex items-center gap-3"><span class="text-gold font-bold">✓</span> Priority Retreat Booking &amp; 1-on-1 Coaching Credits</li>
+            </ul>
+          </div>
+          <button id="inner-enroll-btn" onclick="addToCart('mem-inner-yr', 'Inner Circle Annual All-Access Membership', 228, 'Membership')" class="mt-9 w-full py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition shadow-lg">
+            Join Inner Circle — $228/yr
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SANCTUARY ROOM RENTAL & INTERACTIVE GIFT CARD STUDIO -->
+  <section id="gift-cards" class="py-20 lg:py-28 bg-sand/70 border-y border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+      <!-- Sanctuary Room Rental Banner -->
+      <div class="bg-white rounded-[2rem] border border-forest/10 p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center shadow-xs">
+        <div class="lg:col-span-5 aspect-[16/10] rounded-2xl overflow-hidden bg-sand">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+            onerror="this.style.display='none'"
+            alt="Sunlit Sanctuary Room Rental"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">For Teachers, Healers &amp; Facilitators</span>
+          <h3 class="text-3xl sm:text-4xl font-semibold text-forest">Book Our Sunlit Sanctuary Room</h3>
+          <p class="text-mutedText text-base leading-relaxed">
+            Host your weekend sound bath, breathwork circle, or private therapy sessions in our tranquil acoustic-treated studio. Equipped with cork mats, organic bolsters, tea lounge, and Bose sound.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openBookingModal('Sanctuary Room Rental Inquiry', 'Hourly ($65/hr) or Full-Day Retreat Space')" class="px-6 py-3.5 rounded-full bg-forest hover:bg-terracotta text-alabaster text-sm font-semibold transition">
+              Inquire Room Availability →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Digital Gift Card Studio -->
+      <div class="bg-white rounded-[2rem] border border-forest/10 p-7 sm:p-12 grid lg:grid-cols-12 gap-10 items-center shadow-xs">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Give the Gift of Presence</span>
+          <h2 class="text-3xl sm:text-5xl font-semibold text-forest">Digital Wellness Gift Card</h2>
+          <p class="text-mutedText text-sm sm:text-base leading-relaxed">
+            Customize a digital voucher valid toward any studio class pack, 1-on-1 Reiki/yoga session, online course, or membership. Delivered instantly by email.
+          </p>
+
+          <!-- Theme Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-2">1. Select Card Aesthetic</label>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="setGiftTheme('forest')" id="theme-forest" class="px-4 py-2 rounded-full text-xs font-bold bg-forest text-alabaster ring-2 ring-offset-2 ring-forest transition">Forest Sage</button>
+              <button onclick="setGiftTheme('terracotta')" id="theme-terracotta" class="px-4 py-2 rounded-full text-xs font-bold bg-terracotta text-white transition">Terracotta Sunset</button>
+              <button onclick="setGiftTheme('gold')" id="theme-gold" class="px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest border border-gold transition">Pure Gold</button>
+            </div>
+          </div>
+
+          <!-- Amount Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-2">2. Choose Gift Value</label>
+            <div class="flex flex-wrap gap-2.5" id="gift-amount-btns">
+              <button onclick="setGiftAmount(50)" class="gift-amt-btn px-5 py-2.5 rounded-full text-sm font-bold bg-forest text-alabaster transition">$50</button>
+              <button onclick="setGiftAmount(100)" class="gift-amt-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-forest hover:bg-sandDark transition">$100</button>
+              <button onclick="setGiftAmount(150)" class="gift-amt-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-forest hover:bg-sandDark transition">$150</button>
+              <button onclick="setGiftAmount(250)" class="gift-amt-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-forest hover:bg-sandDark transition">$250</button>
+            </div>
+          </div>
+
+          <!-- Live Recipient Name & Personal Message -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <input id="gift-name-input" oninput="updateGiftPreview()" type="text" placeholder="Recipient's Name" class="px-4 py-3 rounded-2xl bg-alabaster border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+            <input id="gift-msg-input" oninput="updateGiftPreview()" type="text" placeholder="Short note (e.g. Breathe & unwind)" class="px-4 py-3 rounded-2xl bg-alabaster border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+          </div>
+
+          <button onclick="addCustomizedGiftCard()" class="px-8 py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition shadow-md">
+            Add Gift Card to Bag (<span id="gift-cta-amt">$50</span>)
+          </button>
+        </div>
+
+        <!-- Live Gift Card Preview -->
+        <div class="lg:col-span-6">
+          <div id="gift-card-preview" class="max-w-md mx-auto rounded-3xl bg-gradient-to-br from-forest via-forestLight to-charcoal text-alabaster p-8 sm:p-9 shadow-2xl border border-gold/40 transition-all duration-300">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.26em] text-gold font-bold">Official Sanctuary Voucher</p>
+                <h4 class="font-editorial text-2xl sm:text-3xl font-bold mt-1">Prana &amp; Presence</h4>
+              </div>
+              <span class="text-2xl">🪷</span>
+            </div>
+
+            <div class="my-8">
+              <p id="gift-preview-msg" class="font-editorial italic text-2xl leading-snug opacity-95">
+                “A sanctuary for body, breath &amp; stillness.”
+              </p>
+              <p id="gift-preview-name" class="text-xs uppercase tracking-widest mt-4 opacity-80">
+                Prepared For: Someone Special
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-current/15 flex items-end justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider opacity-70">Valid Studio &amp; Online</p>
+                <p class="text-xs opacity-90 mt-0.5">Never Expires</p>
+              </div>
+              <span id="gift-preview-amt" class="text-3xl sm:text-4xl font-bold text-gold">$50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. EDITORIAL JOURNAL: RECIPES, REFLECTIONS & TIPS -->
+  <section id="journal" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Mindful Living Library</span>
+          <h2 class="text-3xl sm:text-5xl font-semibold text-forest mt-2">Recipes, Reflections &amp; Tips</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="journal-tabs">
+          <button onclick="renderJournal('All')" class="journal-tab px-5 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition">All Articles</button>
+          <button onclick="renderJournal('Recipes')" class="journal-tab px-5 py-2.5 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Ayurvedic Recipes</button>
+          <button onclick="renderJournal('Reflections')" class="journal-tab px-5 py-2.5 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Reflections</button>
+          <button onclick="renderJournal('Tips')" class="journal-tab px-5 py-2.5 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition">Movement Tips</button>
+        </div>
+      </div>
+
+      <div id="journal-grid" class="grid md:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- 11. CLIENT TESTIMONIALS CAROUSEL & INTERACTIVE FAQ ACCORDION -->
+  <section class="py-20 lg:py-28 bg-sand/70 border-y border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-24">
+      <!-- Testimonials Carousel -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Voices From The Mat</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold text-forest mt-2">Stories of Transformation</h2>
+          </div>
+          <div class="flex gap-2.5">
+            <button onclick="cycleTestimonials(-1)" aria-label="Previous Testimonials" class="w-11 h-11 rounded-full bg-white border border-forest/15 hover:bg-forest hover:text-alabaster text-forest flex items-center justify-center transition">←</button>
+            <button onclick="cycleTestimonials(1)" aria-label="Next Testimonials" class="w-11 h-11 rounded-full bg-white border border-forest/15 hover:bg-forest hover:text-alabaster text-forest flex items-center justify-center transition">→</button>
+          </div>
+        </div>
+
+        <div id="testimonials-grid" class="grid md:grid-cols-3 gap-7"></div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta">Common Questions</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-forest mt-2">Frequently Asked Questions</h2>
+        </div>
+        <div id="faq-container" class="space-y-3.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. MULTI-FIELD NEWSLETTER SIGNUP -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="rounded-[2.25rem] bg-forest text-alabaster p-8 sm:p-14 text-center shadow-2xl relative overflow-hidden">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold">Weekly Sunday Letters</span>
+        <h2 class="text-3xl sm:text-5xl font-semibold mt-3">Receive Mindful Notes, Seasonal Recipes &amp; Retreat Invites</h2>
+        <p class="text-alabaster/80 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          One thoughtful letter each Sunday morning. No clutter—just grounded inspiration for your body and nervous system.
+        </p>
+
+        <form onsubmit="handleNewsletterSubmit(event)" class="mt-8 max-w-2xl mx-auto space-y-4">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input type="text" required placeholder="First Name" class="px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-alabaster/60 text-sm focus:outline-none focus:border-gold" />
+            <input type="email" required placeholder="Email Address" class="px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-alabaster/60 text-sm focus:outline-none focus:border-gold" />
+            <select class="px-4 py-3.5 rounded-2xl bg-forestLight border border-white/20 text-alabaster text-sm focus:outline-none focus:border-gold">
+              <option value="all">Interest: All Practices</option>
+              <option value="studio">In-Studio Classes</option>
+              <option value="online">Online Courses &amp; Mobility</option>
+              <option value="ayurveda">Ayurveda &amp; Retreats</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition shadow-lg">
+            Subscribe to Sunday Letters →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. STUDIO LOCATION, HOURS & LUXURY FOOTER -->
+  <footer class="bg-charcoal text-alabaster/85 pt-16 pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center font-editorial text-xl font-bold">P</div>
+            <span class="font-editorial text-2xl font-bold text-white">Prana &amp; Presence</span>
+          </div>
+          <p class="text-sm text-alabaster/70 leading-relaxed">
+            A sunlit holistic yoga sanctuary, Ayurveda learning hub, and online movement academy dedicated to helping you live with strength, ease, and presence.
+          </p>
+          <p class="text-xs text-gold font-semibold">hello@pranaandpresence.com &bull; +971 4 555 0194</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Explore</h4>
+          <ul class="space-y-2 text-sm text-alabaster/70">
+            <li><a href="#offerings" class="hover:text-gold transition">1:1 Coaching</a></li>
+            <li><a href="#schedule" class="hover:text-gold transition">Class Schedule</a></li>
+            <li><a href="#dosha-hub" class="hover:text-gold transition">Dosha Quiz</a></li>
+            <li><a href="#store" class="hover:text-gold transition">Courses &amp; Books</a></li>
+            <li><a href="#memberships" class="hover:text-gold transition">Memberships</a></li>
+          </ul>
+        </div>
+
+        <!-- Studio Location & Hours -->
+        <div class="lg:col-span-6 bg-white/5 rounded-3xl p-6 border border-white/10 grid sm:grid-cols-2 gap-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Flagship Sanctuary</span>
+            <h4 class="font-editorial text-2xl text-white mt-1">Motor City Wellness Loft</h4>
+            <p class="text-sm text-alabaster/75 mt-2 leading-relaxed">
+              Suite 304, Apex Atrium, Motor City<br />
+              Dubai, United Arab Emirates
+            </p>
+            <button onclick="openBookingModal('Studio Visit & Tea Consultation', 'Complimentary Sanctuary Tour')" class="mt-4 text-xs font-bold text-terracotta hover:text-gold transition">
+              Schedule a Studio Tour →
+            </button>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Studio Hours</span>
+            <ul class="text-sm text-alabaster/75 mt-2 space-y-1.5">
+              <li class="flex justify-between"><span>Mon – Fri:</span> <span>06:30 – 21:00</span></li>
+              <li class="flex justify-between"><span>Saturday:</span> <span>08:00 – 19:00</span></li>
+              <li class="flex justify-between"><span>Sunday:</span> <span>09:00 – 17:00</span></li>
+            </ul>
+            <p class="text-xs text-alabaster/55 mt-3">Herbal tea lounge opens 30 mins before every class.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
+        <p>© 2026 Prana &amp; Presence Holistic Studio. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#journal" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#memberships" class="hover:text-white transition">Terms of Practice</a>
+          <a href="#gift-cards" class="hover:text-white transition">Gift Voucher Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP CONCIERGE BUTTON -->
+  <button onclick="openWhatsAppConcierge()" aria-label="Chat with Studio Concierge" class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm shadow-2xl transition transform hover:scale-105">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline">Studio Concierge</span>
+  </button>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-alabaster z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-forest/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-editorial text-2xl font-bold text-forest">Your Sanctuary Bag</h3>
+        <p class="text-xs text-mutedText">Instant digital delivery &amp; studio passes</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-sand hover:bg-forest hover:text-alabaster text-forest flex items-center justify-center transition">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 bg-white border-t border-forest/10 space-y-4">
+      <!-- Promo Code Input -->
+      <div class="flex gap-2">
+        <input id="promo-input" type="text" placeholder="Promo code (try PRANA10)" class="flex-1 px-4 py-2.5 rounded-xl bg-alabaster border border-forest/15 text-xs focus:outline-none focus:border-forest uppercase" />
+        <button onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-forest hover:text-alabaster text-forest text-xs font-bold transition">Apply</button>
+      </div>
+      <div id="promo-status" class="hidden text-xs font-semibold text-terracotta">✓ 10% Sanctuary Discount Applied (PRANA10)</div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-mutedText"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+        <div id="cart-discount-row" class="hidden flex justify-between text-terracotta font-medium"><span>Promo (10%)</span><span id="cart-discount">-$0</span></div>
+        <div class="flex justify-between text-lg font-bold text-forest pt-2 border-t border-forest/10"><span>Total</span><span id="cart-total">$0</span></div>
+      </div>
+
+      <button onclick="checkoutCart()" class="w-full py-4 rounded-full bg-forest hover:bg-terracotta text-alabaster font-semibold text-sm transition shadow-lg">
+        Complete Order →
+      </button>
+    </div>
+  </aside>
+
+  <!-- UNIVERSAL MODAL (BOOKING, ARTICLE READER, VIDEO PLAYER, FREEBIES) -->
+  <div id="universal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+    <div class="bg-alabaster rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-7 sm:p-9 shadow-2xl border border-forest/15 relative">
+      <button onclick="closeUniversalModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-sand hover:bg-forest hover:text-alabaster text-forest flex items-center justify-center transition">✕</button>
+      <div id="universal-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- CURATED DATA ---
+    const SCHEDULE_CLASSES = [
+      { id: 'c1', day: 'Mon', time: '07:30 AM', title: 'Solar Vinyasa Awakening', instructor: 'Johanna G.', style: 'Vinyasa', level: 'All Levels', spots: 4, room: 'Sunlit Loft' },
+      { id: 'c2', day: 'Mon', time: '06:30 PM', title: 'Candlelight Yin & Crystal Bowls', instructor: 'Ania K.', style: 'Yin & Sound', level: 'Restorative', spots: 3, room: 'Lotus Sanctuary' },
+      { id: 'c3', day: 'Tue', time: '09:00 AM', title: 'Spine & Hip Mobility Flow', instructor: 'Ania K.', style: 'Vinyasa', level: 'Beginner Friendly', spots: 6, room: 'Sunlit Loft' },
+      { id: 'c4', day: 'Wed', time: '07:00 AM', title: 'Kundalini Breath & Kriya', instructor: 'Maya R.', style: 'Kundalini', level: 'All Levels', spots: 5, room: 'Lotus Sanctuary' },
+      { id: 'c5', day: 'Thu', time: '05:30 PM', title: 'Nervous System Breathwork Reset', instructor: 'Johanna G.', style: 'Breathwork', level: 'All Levels', spots: 7, room: 'Live + Studio' },
+      { id: 'c6', day: 'Fri', time: '08:30 AM', title: 'Prana Flow & Core Intelligence', instructor: 'Ania K.', style: 'Vinyasa', level: 'Intermediate', spots: 2, room: 'Sunlit Loft' },
+      { id: 'c7', day: 'Sat', time: '10:00 AM', title: 'Sacred Sound Bath & Yoga Nidra', instructor: 'Johanna & Maya', style: 'Yin & Sound', level: 'All Levels', spots: 3, room: 'Lotus Sanctuary' },
+      { id: 'c8', day: 'Sat', time: '04:00 PM', title: 'Pranayama & Meditation Immersion', instructor: 'Johanna G.', style: 'Breathwork', level: 'All Levels', spots: 8, room: 'Live + Studio' }
+    ];
+
+    const STORE_PRODUCTS = [
+      {
+        id: 'prod-1',
+        category: 'Courses',
+        title: 'Strong Without Pain in 10 Mins/Day',
+        price: 59,
+        badge: '24 Video Lessons',
+        desc: 'A 4-week progressive mobility and joint-strength system designed for real bodies over 35+.',
+        img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-2',
+        category: 'Courses',
+        title: 'Neck, Shoulder & Upper Back Release',
+        price: 49,
+        badge: '14 Guided Sessions',
+        desc: 'Undo years of desk posture, tension headaches, and shallow breathing with gentle myofascial release.',
+        img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-3',
+        category: 'E-Books',
+        title: 'Ayurvedic Kitchen & Seasonal Rituals',
+        price: 29,
+        badge: '110-Page Illustrated PDF',
+        desc: '60+ tridoshic recipes, herbal tonics, and daily Dinacharya routines to balance digestion and energy.',
+        img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-4',
+        category: 'E-Books',
+        title: 'Joint Health & Fascia Hydration Guide',
+        price: 24,
+        badge: 'Interactive Workbook',
+        desc: 'Keep your hips, knees, and spine nourished naturally with daily 5-minute lubrication rituals.',
+        img: 'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-5',
+        category: 'Bundles',
+        title: 'Complete Home Sanctuary Bundle',
+        price: 119,
+        badge: 'Best Value • Save $42',
+        desc: 'Includes all 3 signature movement courses plus both illustrated Ayurveda & Joint Health e-books.',
+        img: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-6',
+        category: 'Bundles',
+        title: 'Sleep & Nervous System Deep Reset',
+        price: 69,
+        badge: 'Course + 7 Nidra Audios',
+        desc: 'Evening Yin sequences paired with 7 studio-recorded Yoga Nidra soundscapes for restorative sleep.',
+        img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    const VIDEO_LIBRARY = {
+      'Morning Mobility': [
+        { title: 'Bedside Spine & Ribcage Awakening', duration: '12 mins', level: 'All Levels', img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Happy Hips & Hamstring Decompression', duration: '18 mins', level: 'Beginner', img: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Lymphatic Tapping & Sun Breath', duration: '10 mins', level: 'All Levels', img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80' }
+      ],
+      'Pain-Free Spine': [
+        { title: 'Lower Back Relief & Psoas Release', duration: '22 mins', level: 'Therapeutic', img: 'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Posture Reset for Desk Workers', duration: '15 mins', level: 'All Levels', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Deep Core Stability Without Crunches', duration: '20 mins', level: 'Intermediate', img: 'https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=700&q=80' }
+      ],
+      'Evening Yin': [
+        { title: 'Supported Heart Opener & Restorative Yin', duration: '30 mins', level: 'Restorative', img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Legs Up The Wall & Vagus Nerve Calm', duration: '15 mins', level: 'All Levels', img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Crystal Bowl Sound Bath & Breath', duration: '25 mins', level: 'All Levels', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80' }
+      ]
+    };
+
+    const JOURNAL_ARTICLES = [
+      {
+        id: 'j1',
+        category: 'Recipes',
+        readTime: '4 min read',
+        title: 'Golden Ashwagandha & Cardamom Moon Milk',
+        excerpt: 'A warming Ayurvedic bedtime elixir that calms Vata restlessness and invites deep, uninterrupted sleep.',
+        img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80',
+        content: 'Warm 1 cup of organic almond or oat milk gently over low heat with 1/2 tsp turmeric, 1/4 tsp ashwagandha root powder, two crushed green cardamom pods, and a pinch of black pepper. Whisk until frothy, remove from heat, and stir in 1 tsp raw honey once slightly cooled. Sip 30 minutes before sleep.'
+      },
+      {
+        id: 'j2',
+        category: 'Reflections',
+        readTime: '5 min read',
+        title: 'Why Softness Is the Highest Form of Strength',
+        excerpt: 'When we stop forcing our bodies into rigid shapes, true stability and emotional resilience naturally emerge.',
+        img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80',
+        content: 'In modern fitness culture, we are taught to push past tension. Yet in classical yoga philosophy (Sthira Sukham Asanam), every posture is a dialogue between steadiness and ease. When you soften your jaw and lengthen your exhale, your fascia hydrates and your nervous system shifts from defense into repair.'
+      },
+      {
+        id: 'j3',
+        category: 'Tips',
+        readTime: '3 min read',
+        title: '3 Micro-Movements to Undo 8 Hours of Sitting',
+        excerpt: 'Simple 90-second spinal waves and hip openers you can practice right beside your desk between meetings.',
+        img: 'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=80',
+        content: '1. Seated Cat-Cow with Ribcage Circles (45 seconds) to rehydrate thoracic discs. 2. Standing Figure-Four Hip Hinge (30 seconds per side) to release deep piriformis tension. 3. Extended Exhale Breath (4 seconds in, 7 seconds out) to drop cortisol immediately.'
+      }
+    ];
+
+    const TESTIMONIALS = [
+      { name: 'Elena M.', role: 'Inner Circle Member • London', text: '“I used to wake up with stiff hips every morning. Ania’s 10-minute routine gave me back effortless mobility without ever feeling intimidated.”' },
+      { name: 'Tariq A.', role: 'Studio Practitioner • Dubai', text: '“Prana & Presence feels like stepping into another world. The candlelight Yin & sound bath on Mondays completely resets my week.”' },
+      { name: 'Sophia R.', role: '1-on-1 Coaching Client • Munich', text: '“Johanna’s therapeutic guidance helped me rebuild strength safely after a lower-back injury. Warm, deeply knowledgeable, and zero ego.”' },
+      { name: 'Claire D.', role: 'Corporate Wellness Lead', text: '“Our team’s stress levels visibly dropped after our 6-week breathwork and desk-mobility series. Truly transformative.”' }
+    ];
+
+    const FAQS = [
+      { q: 'I am a complete beginner and not flexible—can I join?', a: 'Absolutely. Flexibility is never a prerequisite for yoga—it is a natural byproduct. Every studio and online class includes clear modifications, props, and supportive pacing.' },
+      { q: 'How does the 7-Day Free Trial work?', a: 'You get immediate access to our Basic Sanctuary library, weekly meditations, and community for 7 days at $0. You can cancel in one click anytime before the trial ends.' },
+      { q: 'What is the difference between Online Courses and Membership?', a: 'Individual courses and e-books are one-time purchases with lifetime access. The Inner Circle Membership unlocks all courses, e-books, the 250+ video library, and monthly live Q&A sessions.' },
+      { q: 'Do I need to bring my own mat to the physical studio?', a: 'No—our Motor City sanctuary provides complimentary Manduka mats, organic cotton bolsters, blocks, and post-class Ayurvedic herbal infusions.' }
+    ];
+
+    // --- STATE ---
+    let selectedDay = 'All';
+    let selectedStyle = 'All';
+    let cart = [];
+    let promoApplied = false;
+    let giftTheme = 'forest';
+    let giftAmount = 50;
+    let testimonialOffset = 0;
+    let breathRunning = false;
+    let breathTimer = null;
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSchedule();
+      renderDoshaQuiz();
+      renderVideoLibrary('Morning Mobility');
+      renderStore('All');
+      renderJournal('All');
+      renderTestimonials();
+      renderFAQs();
+      updateCartUI();
+
+      window.addEventListener('scroll', () => {
+        const bar = document.getElementById('scroll-progress');
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar && h > 0) bar.style.width = `${(window.scrollY / h) * 100}%`;
+      }, { passive: true });
+    });
+
+    // --- MOBILE MENU ---
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // --- SACRED BREATH PACER ---
+    function toggleBreathPacer() {
+      const btn = document.getElementById('breath-toggle-btn');
+      const text = document.getElementById('breath-instruction');
+      const ring = document.getElementById('breath-ring');
+      const core = document.getElementById('breath-core');
+
+      if (breathRunning) {
+        clearTimeout(breathTimer);
+        breathRunning = false;
+        btn.textContent = 'Start Breath';
+        text.textContent = 'Tap start for a calm nervous system reset';
+        ring.style.transform = 'scale(0.75)';
+        core.style.transform = 'scale(1)';
+        return;
+      }
+
+      breathRunning = true;
+      btn.textContent = 'Pause';
+
+      const cycle = () => {
+        if (!breathRunning) return;
+        text.textContent = 'Inhale slowly through your nose… (4s)';
+        ring.style.transitionDuration = '4s';
+        core.style.transitionDuration = '4s';
+        ring.style.transform = 'scale(1.35)';
+        core.style.transform = 'scale(1.15)';
+
+        breathTimer = setTimeout(() => {
+          if (!breathRunning) return;
+          text.textContent = 'Hold gently with soft shoulders… (4s)';
+          breathTimer = setTimeout(() => {
+            if (!breathRunning) return;
+            text.textContent = 'Exhale completely & release tension… (6s)';
+            ring.style.transitionDuration = '6s';
+            core.style.transitionDuration = '6s';
+            ring.style.transform = 'scale(0.75)';
+            core.style.transform = 'scale(0.95)';
+            breathTimer = setTimeout(cycle, 6000);
+          }, 4000);
+        }, 4000);
+      };
+      cycle();
+    }
+
+    // --- SCHEDULE RENDERING & FILTERS ---
+    function filterScheduleDay(day) {
+      selectedDay = day;
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        const isMatch = (day === 'All' && btn.textContent === 'All Days') || btn.textContent === day;
+        btn.className = isMatch
+          ? 'day-btn px-4 py-2 rounded-full text-xs font-bold bg-forest text-alabaster transition'
+          : 'day-btn px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition';
+      });
+      renderSchedule();
+    }
+
+    function filterScheduleStyle(style) {
+      selectedStyle = style;
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        const isMatch = (style === 'All' && btn.textContent === 'All Styles') || btn.textContent.replace('&', '&') === style;
+        btn.className = isMatch
+          ? 'style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-white transition'
+          : 'style-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-alabaster border border-forest/15 text-forest hover:border-forest transition';
+      });
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const grid = document.getElementById('schedule-grid');
+      const filtered = SCHEDULE_CLASSES.filter(item => {
+        const dayOk = selectedDay === 'All' || item.day === selectedDay;
+        const styleOk = selectedStyle === 'All' || item.style === selectedStyle;
+        return dayOk && styleOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-forest/10 text-mutedText">No classes match this filter combination. Try selecting "All Styles" or another day.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="luxury-card bg-white rounded-3xl p-6 border border-forest/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-sand text-forest text-xs font-bold">${c.day} &bull; ${c.time}</span>
+              <span class="text-xs font-semibold text-terracotta">${c.spots} mats left</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-forest">${c.title}</h3>
+            <p class="text-xs font-medium text-mutedText mt-1.5">With ${c.instructor} &bull; ${c.room}</p>
+            <div class="flex gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full bg-alabaster border border-forest/10 text-[11px] font-semibold text-forest">${c.style}</span>
+              <span class="px-2.5 py-1 rounded-full bg-alabaster border border-forest/10 text-[11px] font-semibold text-mutedText">${c.level}</span>
+            </div>
+          </div>
+          <button onclick="openBookingModal('${c.title.replace(/'/g, "\\'")}', '${c.day} at ${c.time} • ${c.room}')" class="mt-6 w-full py-3 rounded-full bg-forest hover:bg-terracotta text-alabaster text-xs font-bold uppercase tracking-wider transition">
+            Reserve Spot
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // --- EMBEDDED 3-QUESTION AYURVEDA DOSHA QUIZ ---
+    function renderDoshaQuiz() {
+      const container = document.getElementById('dosha-quiz-container');
+      const questions = [
+        {
+          q: '1. How does your body typically feel first thing in the morning?',
+          opts: [
+            { label: 'Light, restless mind, or dry/cracking joints', dosha: 'Vata' },
+            { label: 'Warm, alert, and ready to dive into tasks quickly', dosha: 'Pitta' },
+            { label: 'Heavy, slow to wake up, or slightly stiff', dosha: 'Kapha' }
+          ]
+        },
+        {
+          q: '2. When stressed, how does tension show up in your body?',
+          opts: [
+            { label: 'Scattered thoughts, shallow breath, or cold hands', dosha: 'Vata' },
+            { label: 'Tight jaw, neck/shoulder heat, or impatience', dosha: 'Pitta' },
+            { label: 'Low motivation, sluggishness, or holding weight', dosha: 'Kapha' }
+          ]
+        },
+        {
+          q: '3. What does your nervous system crave most today?',
+          opts: [
+            { label: 'Grounding, warmth, and steady rhythmic support', dosha: 'Vata' },
+            { label: 'Cooling breathwork, softness, and non-striving flow', dosha: 'Pitta' },
+            { label: 'Invigorating movement, circulation, and joyful energy', dosha: 'Kapha' }
+          ]
+        }
+      ];
+
+      const results = {
+        Vata: {
+          title: 'Dominant Vata (Air & Ether)',
+          desc: 'Your system thrives on grounding Hatha, warm sesame oil self-massage (Abhyanga), and slow joint lubrication.',
+          rec: 'Recommended: Spine & Hip Mobility Flow + Golden Moon Milk'
+        },
+        Pitta: {
+          title: 'Dominant Pitta (Fire & Water)',
+          desc: 'You benefit most from cooling Yin yoga, extended-exhale breathwork, and releasing shoulder/jaw intensity.',
+          rec: 'Recommended: Candlelight Yin & Crystal Bowls'
+        },
+        Kapha: {
+          title: 'Dominant Kapha (Earth & Water)',
+          desc: 'Your body awakens with invigorating morning Vinyasa, lymphatic tapping, and warming spices.',
+          rec: 'Recommended: Solar Vinyasa Awakening + 10-Min Morning Ritual'
+        }
+      };
+
+      let step = 0;
+      const scores = { Vata: 0, Pitta: 0, Kapha: 0 };
+
+      const draw = () => {
+        if (step < questions.length) {
+          const item = questions[step];
+          container.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold">Interactive Dosha Assessment</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold">Question ${step + 1} of 3</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-semibold text-white leading-snug">${item.q}</h3>
+              <div class="mt-6 space-y-3">
+                ${item.opts.map((o, i) => `
+                  <button data-idx="${i}" class="dosha-choice w-full text-left p-4 rounded-2xl bg-white/10 hover:bg-gold hover:text-forest border border-white/15 text-sm font-medium transition">
+                    ${o.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-alabaster/70">
+              <span>Takes 30 seconds &bull; Instant personalized blueprint</span>
+              ${step > 0 ? `<button id="dosha-reset-btn" class="underline text-gold">Restart</button>` : ''}
+            </div>
+          `;
+          container.querySelectorAll('.dosha-choice').forEach(btn => {
+            btn.onclick = () => {
+              const choice = item.opts[Number(btn.dataset.idx)];
+              scores[choice.dosha]++;
+              step++;
+              draw();
+            };
+          });
+          const resetBtn = document.getElementById('dosha-reset-btn');
+          if (resetBtn) resetBtn.onclick = () => { step = 0; scores.Vata = scores.Pitta = scores.Kapha = 0; draw(); };
+        } else {
+          const topDosha = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+          const res = results[topDosha];
+          container.innerHTML = `
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold text-forest text-xs font-extrabold uppercase tracking-wider">Your Ayurvedic Constitution</span>
+              <h3 class="text-3xl sm:text-4xl font-semibold text-white mt-3">${res.title}</h3>
+              <p class="text-sm sm:text-base text-alabaster/90 mt-3 leading-relaxed">${res.desc}</p>
+              <div class="mt-5 p-4 rounded-2xl bg-white/10 border border-gold/30">
+                <p class="text-xs font-bold uppercase tracking-wider text-gold">Tailored Sanctuary Prescription</p>
+                <p class="text-sm font-semibold text-white mt-1">${res.rec}</p>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="openFreebieModal('${topDosha} Dosha Balancing Guide PDF')" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold uppercase tracking-wider transition">
+                Download Free ${topDosha} Guide
+              </button>
+              <button id="dosha-retake" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-alabaster text-xs font-semibold transition">
+                Retake Quiz
+              </button>
+            </div>
+          `;
+          document.getElementById('dosha-retake').onclick = () => { step = 0; scores.Vata = scores.Pitta = scores.Kapha = 0; draw(); };
+        }
+      };
+
+      draw();
+    }
+
+    // --- VIDEO LIBRARY PREVIEW ---
+    function renderVideoLibrary(category) {
+      document.querySelectorAll('.lib-tab').forEach(btn => {
+        btn.className = btn.textContent === category
+          ? 'lib-tab px-4 py-2 rounded-full text-xs font-bold bg-forest text-alabaster transition'
+          : 'lib-tab px-4 py-2 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition';
+      });
+
+      const grid = document.getElementById('video-library-grid');
+      const list = VIDEO_LIBRARY[category] || [];
+      grid.innerHTML = list.map(v => `
+        <div onclick="openVideoModal('${v.title.replace(/'/g, "\\'")}', '${v.duration} • ${v.level}')" class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 cursor-pointer group">
+          <div class="aspect-[16/10] bg-forest relative overflow-hidden">
+            <img src="${v.img}" onerror="this.style.display='none'" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-forest/30 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-alabaster/95 text-forest flex items-center justify-center shadow-lg group-hover:scale-110 transition">▶</div>
+            </div>
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-forest/90 text-alabaster text-[11px] font-semibold">${v.duration}</span>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">${v.level}</span>
+            <h4 class="text-xl font-semibold text-forest mt-1">${v.title}</h4>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- STOREFRONT ---
+    function renderStore(tab) {
+      document.querySelectorAll('.store-tab').forEach(btn => {
+        const match = btn.textContent.startsWith(tab);
+        btn.className = match
+          ? 'store-tab px-5 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition'
+          : 'store-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-forest border border-forest/15 hover:border-forest transition';
+      });
+
+      const items = tab === 'All' ? STORE_PRODUCTS : STORE_PRODUCTS.filter(p => p.category === tab);
+      document.getElementById('store-grid').innerHTML = items.map(p => `
+        <div class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-sand relative overflow-hidden">
+              <img src="${p.img}" onerror="this.style.display='none'" alt="${p.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-alabaster/95 text-forest text-xs font-bold">${p.badge}</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta">${p.category}</span>
+                <span class="text-xl font-bold text-forest">$${p.price}</span>
+              </div>
+              <h3 class="text-2xl font-semibold text-forest mt-1.5">${p.title}</h3>
+              <p class="text-sm text-mutedText mt-2 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="addToCart('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.category}')" class="w-full py-3.5 rounded-full bg-forest hover:bg-terracotta text-alabaster text-xs font-bold uppercase tracking-wider transition">
+              Add to Sanctuary Bag — $${p.price}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- MEMBERSHIP BILLING TOGGLE ---
+    function setBillingCycle(cycle) {
+      const ann = document.getElementById('bill-annual');
+      const mon = document.getElementById('bill-monthly');
+      const bPrice = document.getElementById('basic-price');
+      const bPer = document.getElementById('basic-period');
+      const iPrice = document.getElementById('inner-price');
+      const iPer = document.getElementById('inner-period');
+      const iBtn = document.getElementById('inner-enroll-btn');
+
+      if (cycle === 'annual') {
+        ann.className = 'px-6 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition';
+        mon.className = 'px-6 py-2.5 rounded-full text-xs font-bold text-forest hover:text-terracotta transition';
+        bPrice.textContent = '$14';
+        bPer.textContent = '/ month (billed $168/yr)';
+        iPrice.textContent = '$19';
+        iPer.textContent = '/ month (billed $228/yr)';
+        iBtn.textContent = 'Join Inner Circle — $228/yr';
+        iBtn.setAttribute('onclick', "addToCart('mem-inner-yr', 'Inner Circle Annual All-Access Membership', 228, 'Membership')");
+      } else {
+        mon.className = 'px-6 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition';
+        ann.className = 'px-6 py-2.5 rounded-full text-xs font-bold text-forest hover:text-terracotta transition';
+        bPrice.textContent = '$19';
+        bPer.textContent = '/ month after 7-day trial';
+        iPrice.textContent = '$27';
+        iPer.textContent = '/ month (cancel anytime)';
+        iBtn.textContent = 'Join Inner Circle — $27/mo';
+        iBtn.setAttribute('onclick', "addToCart('mem-inner-mo', 'Inner Circle Monthly All-Access Membership', 27, 'Membership')");
+      }
+    }
+
+    // --- DIGITAL GIFT CARD STUDIO ---
+    function setGiftTheme(theme) {
+      giftTheme = theme;
+      const card = document.getElementById('gift-card-preview');
+      if (theme === 'forest') {
+        card.className = 'max-w-md mx-auto rounded-3xl bg-gradient-to-br from-forest via-forestLight to-charcoal text-alabaster p-8 sm:p-9 shadow-2xl border border-gold/40 transition-all duration-300';
+      } else if (theme === 'terracotta') {
+        card.className = 'max-w-md mx-auto rounded-3xl bg-gradient-to-br from-terracotta via-terracottaDark to-forest text-alabaster p-8 sm:p-9 shadow-2xl border border-gold/40 transition-all duration-300';
+      } else {
+        card.className = 'max-w-md mx-auto rounded-3xl bg-gradient-to-br from-alabaster via-sand to-white text-forest p-8 sm:p-9 shadow-2xl border-2 border-gold transition-all duration-300';
+      }
+    }
+
+    function setGiftAmount(amt) {
+      giftAmount = amt;
+      document.getElementById('gift-cta-amt').textContent = `$${amt}`;
+      document.getElementById('gift-preview-amt').textContent = `$${amt}`;
+      document.querySelectorAll('.gift-amt-btn').forEach(btn => {
+        btn.className = btn.textContent === `$${amt}`
+          ? 'gift-amt-btn px-5 py-2.5 rounded-full text-sm font-bold bg-forest text-alabaster transition'
+          : 'gift-amt-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-forest hover:bg-sandDark transition';
+      });
+    }
+
+    function updateGiftPreview() {
+      const name = document.getElementById('gift-name-input').value.trim();
+      const msg = document.getElementById('gift-msg-input').value.trim();
+      document.getElementById('gift-preview-name').textContent = name ? `Prepared For: ${name}` : 'Prepared For: Someone Special';
+      document.getElementById('gift-preview-msg').textContent = msg ? `“${msg}”` : '“A sanctuary for body, breath & stillness.”';
+    }
+
+    function addCustomizedGiftCard() {
+      const name = document.getElementById('gift-name-input').value.trim();
+      const title = name ? `Wellness Gift Card ($${giftAmount}) for ${name}` : `Wellness Gift Card ($${giftAmount})`;
+      addToCart(`gift-${giftAmount}-${Date.now()}`, title, giftAmount, 'Digital Gift Card');
+    }
+
+    // --- JOURNAL ARTICLES ---
+    function renderJournal(cat) {
+      document.querySelectorAll('.journal-tab').forEach(btn => {
+        const match = (cat === 'All' && btn.textContent === 'All Articles') || btn.textContent.includes(cat);
+        btn.className = match
+          ? 'journal-tab px-5 py-2.5 rounded-full text-xs font-bold bg-forest text-alabaster transition'
+          : 'journal-tab px-5 py-2.5 rounded-full text-xs font-bold bg-sand text-forest hover:bg-sandDark transition';
+      });
+
+      const list = cat === 'All' ? JOURNAL_ARTICLES : JOURNAL_ARTICLES.filter(a => a.category === cat);
+      document.getElementById('journal-grid').innerHTML = list.map(a => `
+        <article class="luxury-card bg-white rounded-3xl overflow-hidden border border-forest/10 flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-sand overflow-hidden">
+              <img src="${a.img}" onerror="this.style.display='none'" alt="${a.title}" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-bold uppercase tracking-wider text-terracotta">${a.category}</span>
+                <span class="text-mutedText">${a.readTime}</span>
+              </div>
+              <h3 class="text-2xl font-semibold text-forest leading-snug">${a.title}</h3>
+              <p class="text-sm text-mutedText mt-2.5 leading-relaxed">${a.excerpt}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openArticleModal('${a.id}')" class="text-xs font-bold uppercase tracking-wider text-forest hover:text-terracotta transition">
+              Read Full Article →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openArticleModal(id) {
+      const art = JOURNAL_ARTICLES.find(a => a.id === id);
+      if (!art) return;
+      openUniversalModal(`
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">${art.category} &bull; ${art.readTime}</span>
+        <h3 class="text-3xl font-semibold text-forest mt-2 leading-tight">${art.title}</h3>
+        <div class="aspect-[16/9] rounded-2xl overflow-hidden my-5 bg-sand">
+          <img src="${art.img}" onerror="this.style.display='none'" alt="${art.title}" class="w-full h-full object-cover" />
+        </div>
+        <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">${art.content}</p>
+      `);
+    }
+
+    // --- TESTIMONIALS & FAQS ---
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonials-grid');
+      const visible = [0, 1, 2].map(i => TESTIMONIALS[(testimonialOffset + i) % TESTIMONIALS.length]);
+      grid.innerHTML = visible.map(t => `
+        <div class="bg-white rounded-3xl p-7 border border-forest/10 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="text-gold text-sm mb-3">★★★★★</div>
+            <p class="font-editorial italic text-xl text-forest leading-relaxed">${t.text}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-forest/10">
+            <p class="text-sm font-bold text-forest">${t.name}</p>
+            <p class="text-xs text-mutedText">${t.role}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cycleTestimonials(dir) {
+      testimonialOffset = (testimonialOffset + dir + TESTIMONIALS.length) % TESTIMONIALS.length;
+      renderTestimonials();
+    }
+
+    function renderFAQs() {
+      document.getElementById('faq-container').innerHTML = FAQS.map((f, idx) => `
+        <div class="bg-white rounded-2xl border border-forest/10 overflow-hidden">
+          <button onclick="toggleFAQ(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-forest text-sm sm:text-base">
+            <span>${f.q}</span>
+            <span id="faq-icon-${idx}" class="text-terracotta text-xl font-bold">+</span>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-6 pb-5 text-sm text-mutedText leading-relaxed border-t border-forest/5 pt-3">
+            ${f.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFAQ(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // --- SHOPPING CART DRAWER ---
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function addToCart(id, title, price, type) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, title, price, type, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added "${title}" to your Sanctuary Bag`);
+      toggleCartDrawer(true);
+    }
+
+    function updateCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (code === 'PRANA10') {
+        promoApplied = true;
+        document.getElementById('promo-status').classList.remove('hidden');
+        showToast('✨ Promo code PRANA10 applied (10% off)');
+        updateCartUI();
+      } else {
+        showToast('Try promo code PRANA10 for 10% off');
+      }
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+
+      if (totalQty > 0) {
+        badge.textContent = totalQty;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (!cart.length) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <span class="text-4xl block">🪷</span>
+            <p class="font-editorial text-2xl text-forest">Your Sanctuary Bag is empty</p>
+            <p class="text-xs text-mutedText">Explore courses, e-books, memberships, or digital gift cards.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="bg-white p-4 rounded-2xl border border-forest/10 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">${item.type}</span>
+              <h4 class="text-sm font-bold text-forest leading-snug">${item.title}</h4>
+              <p class="text-xs font-semibold text-mutedText mt-1">$${item.price} each</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-sand text-forest font-bold text-xs">−</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-sand text-forest font-bold text-xs">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('cart-subtotal').textContent = `$${subtotal}`;
+      document.getElementById('cart-total').textContent = `$${total}`;
+      if (promoApplied && subtotal > 0) {
+        document.getElementById('cart-discount-row').classList.remove('hidden');
+        document.getElementById('cart-discount').textContent = `-$${discount}`;
+      } else {
+        document.getElementById('cart-discount-row').classList.add('hidden');
+      }
+    }
+
+    function checkoutCart() {
+      if (!cart.length) {
+        showToast('Add a course, membership, or gift card first.');
+        return;
+      }
+      cart = [];
+      promoApplied = false;
+      document.getElementById('promo-status').classList.add('hidden');
+      updateCartUI();
+      toggleCartDrawer(false);
+      openUniversalModal(`
+        <div class="text-center py-4 space-y-4">
+          <div class="w-14 h-14 rounded-full bg-forest text-gold flex items-center justify-center text-2xl mx-auto">✓</div>
+          <h3 class="text-3xl font-semibold text-forest">Thank You for Practicing With Us</h3>
+          <p class="text-sm text-mutedText leading-relaxed">
+            Your sanctuary confirmation, access links, and digital vouchers have been sent to your inbox.
+          </p>
+          <button onclick="closeUniversalModal()" class="px-8 py-3 rounded-full bg-forest text-alabaster text-xs font-bold uppercase tracking-wider">
+            Return to Sanctuary
+          </button>
+        </div>
+      `);
+    }
+
+    // --- MODALS & FORMS ---
+    function openUniversalModal(html) {
+      document.getElementById('universal-modal-body').innerHTML = html;
+      document.getElementById('universal-modal').classList.remove('hidden');
+    }
+
+    function closeUniversalModal() {
+      document.getElementById('universal-modal').classList.add('hidden');
+    }
+
+    function openBookingModal(title, subtitle) {
+      openUniversalModal(`
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Instant Reservation</span>
+        <h3 class="text-3xl font-semibold text-forest mt-1">${title}</h3>
+        <p class="text-xs font-semibold text-mutedText mt-1">${subtitle}</p>
+        <form onsubmit="handleModalSuccess(event, '🌿 Spot Reserved! Check your inbox for your sanctuary pass.')" class="mt-6 space-y-3.5">
+          <input type="text" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <input type="tel" placeholder="WhatsApp / Phone (Optional)" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <button type="submit" class="w-full py-3.5 rounded-full bg-forest hover:bg-terracotta text-alabaster font-semibold text-sm transition">
+            Confirm Reservation →
+          </button>
+        </form>
+      `);
+    }
+
+    function openAuthModal() {
+      openUniversalModal(`
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">7-Day Free Trial</span>
+        <h3 class="text-3xl font-semibold text-forest mt-1">Begin Your Online Sanctuary</h3>
+        <p class="text-sm text-mutedText mt-2">Enjoy 7 days of unlimited access to our mobility library, guided breathwork, and community at $0.</p>
+        <form onsubmit="handleModalSuccess(event, '✨ Welcome! Your 7-Day Free Trial is now active.')" class="mt-6 space-y-3.5">
+          <input type="text" required placeholder="First Name" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition">
+            Activate 7-Day Free Trial →
+          </button>
+        </form>
+      `);
+    }
+
+    function openFreebieModal(title) {
+      openUniversalModal(`
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Complimentary Sanctuary Gift</span>
+        <h3 class="text-3xl font-semibold text-forest mt-1">${title}</h3>
+        <p class="text-sm text-mutedText mt-2">Enter your email below and we will send your downloadable PDF &amp; audio/video link right away.</p>
+        <form onsubmit="handleModalSuccess(event, '📩 Sent! Your free resource is waiting in your inbox.')" class="mt-6 space-y-3.5">
+          <input type="text" required placeholder="First Name" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <button type="submit" class="w-full py-3.5 rounded-full bg-forest hover:bg-terracotta text-alabaster font-semibold text-sm transition">
+            Send Me My Free Gift →
+          </button>
+        </form>
+      `);
+    }
+
+    function openVideoModal(title, meta) {
+      openUniversalModal(`
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Sanctuary Preview Player</span>
+        <h3 class="text-2xl sm:text-3xl font-semibold text-forest mt-1">${title}</h3>
+        <p class="text-xs text-mutedText mt-1">${meta}</p>
+        <div class="mt-5 aspect-video rounded-2xl bg-forest text-alabaster flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+          <div class="w-16 h-16 rounded-full bg-terracotta text-white flex items-center justify-center text-2xl mb-3 animate-pulse">🪷</div>
+          <p class="font-editorial italic text-2xl">“Settle into your breath, soften your shoulders, and begin…”</p>
+          <p class="text-xs text-alabaster/70 mt-2">HD Guided Practice Stream Ready</p>
+        </div>
+        <div class="mt-5 flex justify-end">
+          <button onclick="closeUniversalModal(); openAuthModal()" class="px-6 py-3 rounded-full bg-terracotta text-white text-xs font-bold uppercase tracking-wider">
+            Unlock Full 250+ Video Library
+          </button>
+        </div>
+      `);
+    }
+
+    function openWhatsAppConcierge() {
+      openUniversalModal(`
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1EBE5D]">Direct Studio Concierge</span>
+        <h3 class="text-3xl font-semibold text-forest mt-1">Ask Our Teachers Anything</h3>
+        <p class="text-sm text-mutedText mt-2">Questions about class levels, private 1-on-1 recovery, corporate programs, or room rentals? Send a quick note.</p>
+        <form onsubmit="handleModalSuccess(event, '💬 Message received! Our studio concierge will reply shortly.')" class="mt-5 space-y-3.5">
+          <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm" />
+          <textarea rows="3" required placeholder="How can we support your practice?" class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-sm"></textarea>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm transition">
+            Send Concierge Message →
+          </button>
+        </form>
+      `);
+    }
+
+    function handleModalSuccess(e, msg) {
+      e.preventDefault();
+      closeUniversalModal();
+      showToast(msg);
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('🌿 Welcome to Sunday Letters! Check your inbox for your welcome note.');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-forest text-alabaster px-5 py-3.5 rounded-2xl shadow-xl border border-gold/30 text-xs sm:text-sm font-medium transition-all duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
