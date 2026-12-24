@@ -69,6 +69,19 @@ class SanctuaryTest extends TestCase
             ->assertStatus(404);
     }
 
+    public function test_proxy_https_generates_https_asset_urls_for_render(): void
+    {
+        $response = $this->withServerVariables([
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+            'HTTP_X_FORWARDED_HOST' => 'jy8ti-fitness.onrender.com',
+        ])->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('https://jy8ti-fitness.onrender.com/css/sanctuary.css', false);
+        $response->assertSee('https://jy8ti-fitness.onrender.com/js/sanctuary.js', false);
+        $response->assertSee('https://jy8ti-fitness.onrender.com/images/jy8ti-logo.jpg', false);
+    }
+
     public function test_booking_endpoint_persists_reservation(): void
     {
         $response = $this->postJson('/bookings', [
